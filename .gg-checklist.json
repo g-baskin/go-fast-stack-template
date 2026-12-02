@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "items": {
+    "agent-setup": {
+      "checkedAt": "2026-12-02T01:55:57.023Z",
+      "commit": "4476e93",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Root AGENTS.md has a replaceable five-line block; local CI and PR workflows have project skills.",
+      "findings": [],
+      "evidence": [
+        "Scope: Root context, Makefile targets, package boundaries, staging workflow and project-local CI/PR skills.",
+        "Read Makefile, scripts/check-test-boundaries.sh, scripts/check-layering.sh, staging-catch-up.yml and both skill headers; git diff --check passed.",
+        "Not checked: Live Railway deployments, application tests or remote PR operations."
+      ]
+    }
+  }
+}
