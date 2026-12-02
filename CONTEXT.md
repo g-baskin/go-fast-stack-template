@@ -32,7 +32,7 @@ file holds the names.
 | API client | `apiclient.Client`: the API as the UI calls it; `api.Client` implements it in-process | `apps/web/internal/apiclient/` |
 | server action | a UI action route a form or Datastar action posts to (CSRF-protected); answers with HTML | `apps/web/ui/` (`action(...)`) |
 | sign-in endpoints | `api.Sessions`: sign-up, sign-in, sign-out, verification, password reset (and 2FA in admin) over `api.Authenticator`; the UI sets the cookies they return | `apps/*/internal/api/auth.go`, `apps/*/ui/cookies.go` |
-| envelope | every JSON response: `{"data": T\|null, "error": string\|null}` | `api.WriteData`, `api.WriteError` |
+| envelope | the `/api/core/v1` JSON response: `{"data": T\|null, "error": string\|null}`, with optional `details` mapping field names to validation messages. `/api/auth/` uses Better Auth response shapes instead | `api.WriteData`, `api.WriteError` |
 | route handler | the one handler per transport every route goes through | `api.Route`, the UI's `page`/`action` |
 | route access | the coarse gate: who may reach a route, declared per route as a policy | `apps/web/internal/access/` |
 | access policy | `access.Public`, `access.SignedIn`, or a team's (`access.Role("admin")`) | `apps/web/internal/access/` |

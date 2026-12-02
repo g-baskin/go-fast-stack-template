@@ -13,6 +13,61 @@
         "Read Makefile, scripts/check-test-boundaries.sh, scripts/check-layering.sh, staging-catch-up.yml and both skill headers; git diff --check passed.",
         "Not checked: Live Railway deployments, application tests or remote PR operations."
       ]
+    },
+    "docs": {
+      "checkedAt": "2026-12-02T02:13:49.495Z",
+      "commit": "204404f",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "The README names Make and Docker Compose, and the alternate-port example passed a standalone Make dry run.",
+      "findings": [],
+      "evidence": [
+        "Scope: Standalone verification of the final README quick-start example.",
+        "make -n PORT=34526 PUBLIC_URL=http://localhost:34526 db-up migrate dev exited 0 and printed Compose startup, database setup, migration and web server commands in order.",
+        "Not checked: runtime startup or HTTP response. No migrations ran and no server was started by this check."
+      ]
+    },
+    "git-github": {
+      "checkedAt": "2026-12-02T02:19:03.814Z",
+      "commit": "204404f",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Both findings are fixed: main blocks deletion and force pushes, and the root .gitignore covers .DS_Store throughout the checkout.",
+      "findings": [],
+      "evidence": [
+        "Scope: Rechecked the two recorded findings only, on g-baskin/go-fast-stack-template and the local checkout.",
+        "gh api created active default-branch ruleset 28531813; GET /repos/g-baskin/go-fast-stack-template/rules/branches/main returned deletion and non_fast_forward.",
+        "git check-ignore -v .DS_Store docs/.DS_Store matched .gitignore:12 for both paths. No skill loaded.",
+        "Not checked: no destructive push or branch deletion was attempted; no application code changed."
+      ]
+    },
+    "naming": {
+      "checkedAt": "2026-12-02T02:16:10.620Z",
+      "commit": "204404f",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Both recorded vocabulary findings are fixed: the glossary distinguishes core API and auth responses, and ADR-0001 explains the existing admin database split.",
+      "findings": [],
+      "evidence": [
+        "Scope: Rechecked only the envelope definition and the missing admin database decision record.",
+        "Standalone Python assertions passed: CONTEXT.md against envelope.go and packages/auth/README.md; AGENTS.md link to ADR and ADR link to admin/main.go; admin and app pool wiring.",
+        "git diff --check -- CONTEXT.md AGENTS.md passed. Loaded adr-writing-stinger for the decision record.",
+        "Not checked: runtime behavior, full application tests or additional vocabulary. Documentation-only changes."
+      ]
+    },
+    "quality-tools": {
+      "checkedAt": "2026-12-02T03:32:26.278Z",
+      "commit": "204404f",
+      "uncommittedChanges": true,
+      "result": "pass",
+      "summary": "Standalone Go viewer quality gate documented and passing: formatting, vet, build/typecheck, and tests.",
+      "findings": [],
+      "evidence": [
+        "Scope: Standalone Go report viewer only; reviewed Makefile, README.md, go.mod and Go sources.",
+        "Not checked: Deployment, runtime user-data paths, unrelated repositories/workspace files, and external linter integrations.",
+        "GOTOOLCHAIN=local GOPROXY=off make quality — pass: format-check, go vet, go build to /dev/null, go test.",
+        "Makefile and README.md inspected; no skill applies."
+      ]
     }
   }
 }

@@ -41,7 +41,8 @@ the Next.js version of the same patterns.
 
 ## Quick start
 
-Needs Go and Docker. [mise](https://mise.jdx.dev) installs the pinned Go;
+Requires Go, Make and Docker with the Compose plugin (`docker compose`).
+[mise](https://mise.jdx.dev) installs the pinned Go;
 without it, `make` and the pre-push hook set `GOTOOLCHAIN` to the version in
 `go.mod`. Every `make` command creates `.env` from `.env.example` on first use.
 
@@ -56,9 +57,14 @@ make db-up migrate dev
 | Postgres | `127.0.0.1:<a per-checkout port>`; `make env` prints it, and pgweb next to it |
 
 Development has email verification off and logs every email link to the
-server log instead of sending it. Ports are derived from the checkout path, so
-any number of clones and worktrees can run `make db-up` and `make test` at
-once.
+server log instead of sending it. The local Postgres and pgweb ports are
+derived from the checkout path; Docker assigns the test database a free port.
+The web and admin ports stay at 3000 and 3001 by default. If 3000 is in use,
+choose a free port and match `PUBLIC_URL` to it, for example:
+
+```sh
+make PORT=34526 PUBLIC_URL=http://localhost:34526 db-up migrate dev
+```
 
 A new project made from this template attests its first `main` commit once:
 `make ci`, then `make ci-local RAN="make ci"` on `main`.

@@ -9,3 +9,4 @@ coverage.out
 /deploy/*.local.yaml
 /deploy/.railway/railway_iac_eval_main.go
 .backups/
+.DS_Store
